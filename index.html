@@ -885,10 +885,41 @@ body.is-playing .arm{transform:rotate(34deg)}
 @media (min-width:1240px){
     .player{max-width:1220px;grid-template-columns:392px 340px minmax(0,1fr);grid-template-areas:"head head head" "main tools lib" "foot foot foot"}
 }
+#snorlaxBg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* ===== SEMBUNYIKAN PANEL PERPUSTAKAAN MUSIK ===== */
+.col-lib {
+    display: none !important;
+}
+
+/* Sesuaikan layout desktop setelah panel dihilangkan */
+@media (min-width: 900px) {
+    .player {
+        max-width: 520px;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "head"
+            "main"
+            "tools"
+            "foot";
+    }
+}
+
 </style>
 </head>
 
 <body>
+<video id="snorlaxBg" autoplay muted loop playsinline>
+    <source src="./snorlax.mp4" type="video/mp4">
+</video>
 
 <!-- LATAR BELAKANG HIDUP -->
 <div class="bg" aria-hidden="true">
