@@ -186,6 +186,26 @@ body.is-playing .status::before { animation: blink 1.4s ease-in-out infinite; }
     margin-bottom: 22px;
 }
 
+#snorlaxBg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    opacity: .48;
+    pointer-events: none;
+}
+
+.cover > .status,
+.cover > .glow,
+.cover > .ring,
+.cover > .arm,
+.cover > .disc,
+.cover > .cover-caption {
+    z-index: 1;
+}
+
 .glow {
     position: absolute;
     width: 70%;
@@ -879,20 +899,6 @@ body.is-playing .arm{transform:rotate(34deg)}
 </head>
 
 <body>
-<video id="snorlaxBg" autoplay muted loop playsinline preload="auto" aria-hidden="true">
-    <source src="./snorlax.mp4" type="video/mp4">
-</video>
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-    const bgVideo = document.getElementById("snorlaxBg");
-    if (!bgVideo) return;
-    bgVideo.muted = true;
-    const startBackgroundVideo = () => bgVideo.play().catch(() => {});
-    bgVideo.addEventListener("canplay", startBackgroundVideo, { once: true });
-    startBackgroundVideo();
-});
-</script>
-
 <!-- LATAR BELAKANG HIDUP -->
 <div class="bg" aria-hidden="true">
     <span class="orb o1"></span>
@@ -912,6 +918,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     <div class="col col-main">
     <div class="cover" style="--i:1">
+        <video id="snorlaxBg" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+            <source src="./snorlax.mp4" type="video/mp4">
+        </video>
         <div class="status" id="status">READY</div>
         <div class="glow"></div>
         <span class="ring"></span>
@@ -1756,6 +1765,17 @@ scanPromise = scanRepoMusic().then(() => {
     if (i !== -1 && audio.paused) loadSong(i, false);
 });
 try { localStorage.removeItem("nova_sync_code"); } catch (e) {}
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const coverVideo = document.getElementById("snorlaxBg");
+    if (!coverVideo) return;
+    coverVideo.muted = true;
+    const playCoverVideo = () => coverVideo.play().catch(() => {});
+    coverVideo.addEventListener("canplay", playCoverVideo, { once: true });
+    playCoverVideo();
+});
 </script>
 
 </body>
