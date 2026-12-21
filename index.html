@@ -167,16 +167,14 @@ body.is-playing .status::before { animation: blink 1.4s ease-in-out infinite; }
 
 @keyframes blink { 50% { opacity: .25; transform: scale(.7); } }
 
-/* ===== COVER / PIRINGAN HITAM ===== */
+/* ===== COVER VIDEO ===== */
 .cover {
     position: relative;
     width: 100%;
     aspect-ratio: 1 / 1;
     max-height: 290px;
     border-radius: 22px;
-    background:
-        radial-gradient(circle at 50% 45%, #1d5a96 0%, transparent 58%),
-        linear-gradient(145deg, #102B4A, #071426);
+    background: linear-gradient(145deg, #102B4A, #071426);
     border: 1px solid #294E75;
     display: flex;
     align-items: center;
@@ -193,16 +191,11 @@ body.is-playing .status::before { animation: blink 1.4s ease-in-out infinite; }
     height: 100%;
     object-fit: cover;
     z-index: 0;
-    opacity: .48;
+    opacity: .9;
     pointer-events: none;
 }
 
-.cover > .status,
-.cover > .glow,
-.cover > .ring,
-.cover > .arm,
-.cover > .disc,
-.cover > .cover-caption {
+.cover-caption {
     z-index: 1;
 }
 
@@ -918,16 +911,10 @@ body.is-playing .arm{transform:rotate(34deg)}
 
     <div class="col col-main">
     <div class="cover" style="--i:1">
-        <video id="snorlaxBg" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <video id="snorlaxBg" muted loop playsinline preload="auto" aria-hidden="true>
             <source src="./snorlax.mp4" type="video/mp4">
         </video>
         <div class="status" id="status">READY</div>
-        <div class="glow"></div>
-        <span class="ring"></span>
-        <span class="ring r2"></span>
-        <span class="ring r3"></span>
-        <span class="arm" aria-hidden="true"></span>
-        <div class="disc"><div class="disc-label"><span>◈</span></div></div>
         <div class="cover-caption">
             <b>MIDNIGHT</b>
             <small>SOUND BEYOND LIMITS</small>
@@ -1770,11 +1757,40 @@ try { localStorage.removeItem("nova_sync_code"); } catch (e) {}
 <script>
 document.addEventListener("DOMContentLoaded", () => {
     const coverVideo = document.getElementById("snorlaxBg");
-    if (!coverVideo) return;
+    const audio = document.getElementById("audio");
+    if (!coverVideo || !audio) return;
+
     coverVideo.muted = true;
-    const playCoverVideo = () => coverVideo.play().catch(() => {});
-    coverVideo.addEventListener("canplay", playCoverVideo, { once: true });
-    playCoverVideo();
+    const syncVideoToAudio = () => {
+        if (!audio.paused && !audio.ended) {
+            // Align video position with the current track, then play.
+            if (Number.isFinite(audio.currentTime) && coverVideo.readyState >= 1) {
+                const target = Math.min(audio.currentTime, Math.max(0, (coverVideo.duration || 0) - 0.1));
+                if (Math.abs(coverVideo.currentTime - target) > 1.25) {
+                    try { coverVideo.currentTime = target; } catch (e) {}
+                }
+            }
+            coverVideo.play().catch(() => {});
+        } else {
+            coverVideo.pause();
+        }
+    };
+
+    audio.addEventListener("play", syncVideoToAudio);
+    audio.addEventListener("playing", syncVideoToAudio);
+    audio.addEventListener("pause", () => coverVideo.pause());
+    audio.addEventListener("ended", () => coverVideo.pause());
+    audio.addEventListener("seeking", () => {
+        if (!audio.paused && coverVideo.readyState >= 1) {
+            try { coverVideo.currentTime = Math.min(audio.currentTime, Math.max(0, (coverVideo.duration || 0) - 0.1)); } catch (e) {}
+        }
+    });
+    audio.addEventListener("timeupdate", () => {
+        if (audio.paused) coverVideo.pause();
+    });
+
+    coverVideo.addEventListener("loadedmetadata", syncVideoToAudio);
+    syncVideoToAudio();
 });
 </script>
 
