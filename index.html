@@ -172,7 +172,8 @@ body.is-playing .status::before { animation: blink 1.4s ease-in-out infinite; }
     position: relative;
     width: 100%;
     aspect-ratio: 1 / 1;
-    max-height: 290px;
+    min-height: 340px;
+    max-height: 520px;
     border-radius: 22px;
     background: linear-gradient(145deg, #102B4A, #071426);
     border: 1px solid #294E75;
@@ -669,6 +670,85 @@ body.is-playing .controls .play::after { animation: pulse 2.2s ease-out infinite
     line-height: 1.5;
 }
 
+/* ===== TOOLBAR DI BAGIAN ATAS PANEL LIBRARY ===== */
+.library-tools {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    padding: 2px 0 14px;
+}
+.library-tools .note-btn {
+    margin: 0;
+}
+.library-tools .tool-toggles {
+    margin: 4px auto 0;
+}
+.library-divider {
+    width: 100%;
+    height: 1px;
+    margin: 0 0 16px;
+    background: linear-gradient(90deg, transparent, #31577A 12%, #31577A 88%, transparent);
+}
+@media (min-width: 900px) {
+    .col-lib .library-tools {
+        flex: 0 0 auto;
+    }
+}
+
+/* ===== PENGATURAN RINGKAS ===== */
+.tool-toggles {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center;
+    gap: 14px;
+    width: min(100%, 220px);
+    margin: 16px auto 12px;
+    padding: 10px 14px;
+    border: 1px solid #1C3B5D;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #0B1D32CC, #071426E8);
+    box-shadow: inset 0 1px 0 #FFFFFF0A, 0 8px 24px #00000020;
+}
+.tool-toggle {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 1px solid #31577C;
+    border-radius: 14px;
+    color: #A9CFF2;
+    background: linear-gradient(145deg, #173858, #0B2038);
+    font-family: inherit;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 #FFFFFF12, 0 4px 10px #00000025;
+    transition: transform .2s ease, color .2s ease, border-color .2s ease,
+                background .2s ease, box-shadow .2s ease;
+}
+.tool-toggle:hover,
+.tool-toggle[aria-expanded="true"] {
+    color: #FFFFFF;
+    border-color: #65B8FF;
+    background: linear-gradient(145deg, #287FC8, #164C85);
+    box-shadow: 0 0 0 3px #3A9BFF18, 0 0 18px #3289E944,
+                inset 0 1px 0 #FFFFFF25;
+    transform: translateY(-2px);
+}
+.tool-toggle:active {
+    transform: scale(.95);
+}
+.tool-toggle:focus-visible {
+    outline: 2px solid #8CCBFF;
+    outline-offset: 3px;
+}
+.tool-panel[hidden] { display: none !important; }
+.tool-panel .section { margin-top: 10px; }
+.tool-panel .section:last-child { margin-bottom: 0; }
+
 /* ===== PLAYLIST ===== */
 .playlist-header {
     display: flex;
@@ -851,6 +931,25 @@ body.is-playing .arm{transform:rotate(34deg)}
     }
 }
 
+/* ===== COVER LEBAR: TABLET / DESKTOP KECIL ===== */
+@media (min-width: 600px) and (max-width: 899px) {
+    body {
+        padding-left: clamp(18px, 3vw, 42px);
+        padding-right: clamp(18px, 3vw, 42px);
+    }
+    .player {
+        width: 100%;
+        max-width: 1100px;
+        padding: clamp(20px, 3vw, 32px);
+    }
+    .cover {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        min-height: 360px;
+        max-height: 620px;
+    }
+}
+
 /* ===== HP: kolom tidak terlihat ===== */
 .col{display:contents}
 
@@ -868,26 +967,9 @@ body.is-playing .arm{transform:rotate(34deg)}
     .footer{grid-area:foot}
 }
 @media (min-width:1240px){
-    .player{max-width:1220px;grid-template-columns:392px 340px minmax(0,1fr);grid-template-areas:"head head head" "main tools lib" "foot foot foot"}
+    .player{max-width:1220px;grid-template-columns:minmax(0,1fr) 340px minmax(0,1fr);grid-template-areas:"head head head" "main tools lib" "foot foot foot"}
+    .col-main .cover{width:100%;aspect-ratio:16/10;min-height:360px;max-height:620px}
 }
-#snorlaxBg {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 0;
-    pointer-events: none;
-    opacity: .28;
-    background: #050D19;
-}
-.bg {
-    z-index: 0;
-}
-.player {
-    z-index: 1;
-}
-
 </style>
 </head>
 
@@ -911,7 +993,7 @@ body.is-playing .arm{transform:rotate(34deg)}
 
     <div class="col col-main">
     <div class="cover" style="--i:1">
-        <video id="snorlaxBg" muted loop playsinline preload="auto" aria-hidden="true>
+        <video id="snorlaxBg" muted loop playsinline preload="auto" aria-hidden="true">
             <source src="./snorlax.mp4" type="video/mp4">
         </video>
         <div class="status" id="status">READY</div>
@@ -951,39 +1033,52 @@ body.is-playing .arm{transform:rotate(34deg)}
     </div>
 
     </div>
-    <div class="col col-tools">
+    <div class="col col-lib">
+    <div class="library-tools">
     <!-- TOMBOL NOTE -->
     <a class="note-btn" href="https://afkararsyad.github.io/note" target="_blank" rel="noopener" style="--i:6">
         <span class="note-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M8.5 12h7M8.5 16h5"/></svg></span>
         <span><b>Buka Note</b><small>Tulis catatan, musik tetap jalan</small></span>
     </a>
 
-    <!-- LOMPAT KE MENIT TERTENTU -->
-    <div class="section" style="--i:6">
-        <div class="section-title">LOMPAT KE MENIT</div>
-        <div class="jump-row">
-            <button type="button" id="back10" title="Mundur 10 detik">−10s</button>
-            <input type="text" id="jumpInput" placeholder="2.00 atau 5:56"
-                   autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="decimal">
-            <button type="button" class="jump-go" id="jumpBtn">GO</button>
-            <button type="button" id="fwd10" title="Maju 10 detik">+10s</button>
+    <div class="tool-toggles" aria-label="Pengaturan pemutar">
+        <button type="button" class="tool-toggle" data-panel="jumpPanel" aria-label="Lompat ke menit" title="Lompat ke menit" aria-expanded="false" aria-controls="jumpPanel">↪</button>
+        <button type="button" class="tool-toggle" data-panel="speedPanel" aria-label="Playback speed" title="Playback speed" aria-expanded="false" aria-controls="speedPanel">⚡</button>
+        <button type="button" class="tool-toggle" data-panel="volumePanel" aria-label="Volume" title="Volume" aria-expanded="false" aria-controls="volumePanel">♫</button>
+    </div>
+
+    <div class="tool-panel" id="jumpPanel" hidden>
+        <div class="section">
+            <div class="section-title">LOMPAT KE MENIT</div>
+            <div class="jump-row">
+                <button type="button" id="back10" title="Mundur 10 detik">−10s</button>
+                <input type="text" id="jumpInput" placeholder="2.00 atau 5:56"
+                       autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="decimal">
+                <button type="button" class="jump-go" id="jumpBtn">GO</button>
+                <button type="button" id="fwd10" title="Maju 10 detik">+10s</button>
+            </div>
+            <div class="jump-hint" id="jumpHint">Format: menit.detik (2.00) atau jam:menit:detik (1:02:30)</div>
         </div>
-        <div class="jump-hint" id="jumpHint">Format: menit.detik (2.00) atau jam:menit:detik (1:02:30)</div>
     </div>
 
-    <div class="section" style="--i:8">
-        <div class="section-title">PLAYBACK SPEED</div>
-        <div class="speed-grid" id="speedGrid"></div>
-        <div class="speed-info" id="speedInfo">Current Speed: 1.00x</div>
+    <div class="tool-panel" id="speedPanel" hidden>
+        <div class="section">
+            <div class="section-title">PLAYBACK SPEED</div>
+            <div class="speed-grid" id="speedGrid"></div>
+            <div class="speed-info" id="speedInfo">Current Speed: 1.00x</div>
+        </div>
     </div>
 
-    <div class="section volume" style="--i:9">
-        <label><span>VOLUME</span><b id="volVal">80%</b></label>
-        <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8">
+    <div class="tool-panel" id="volumePanel" hidden>
+        <div class="section volume">
+            <label><span>VOLUME</span><b id="volVal">80%</b></label>
+            <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8">
+        </div>
     </div>
 
     </div>
-    <div class="col col-lib">
+    <div class="library-divider"></div>
+
     <button class="scan-btn" id="rescanBtn" type="button" style="--i:10"><span class="ico">↻</span>SCAN ULANG MUSIK DI REPO</button>
     <div class="scan-info" id="scanInfo" style="--i:11">Menyiapkan scan...</div>
 
@@ -1001,6 +1096,17 @@ body.is-playing .arm{transform:rotate(34deg)}
 </div>
 
 <script>
+/* Toggle panel pengaturan kecil */
+document.querySelectorAll(".tool-toggle").forEach(button => {
+    button.addEventListener("click", () => {
+        const panel = document.getElementById(button.dataset.panel);
+        if (!panel) return;
+        const willOpen = panel.hidden;
+        panel.hidden = !willOpen;
+        button.setAttribute("aria-expanded", String(willOpen));
+    });
+});
+
 /* =====================================================
    KONFIGURASI
    ===================================================== */
