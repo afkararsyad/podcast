@@ -98,7 +98,7 @@ body.is-playing .player {
 }
 
 /* animasi masuk berurutan */
-.player > * {
+.player > *, .col > * {
     animation: rise .75s cubic-bezier(.2, .75, .2, 1) both;
     animation-delay: calc(var(--i, 0) * 55ms);
 }
@@ -814,179 +814,30 @@ body.is-playing .mini-eq i { animation: eq .9s ease-in-out infinite; }
     margin-top: 25px;
 }
 
-/* ===== LOGIN PIN ===== */
-.login {
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: #050D19EE;
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity .4s ease, visibility .4s;
-}
+/* ===== TOMBOL NOTE ===== */
+.note-btn{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;margin-bottom:14px;border-radius:16px;text-decoration:none;color:#fff;background:linear-gradient(120deg,#2474D0,#6C5CE7);box-shadow:0 10px 28px #4D7CFF33,inset 0 1px 0 #fff8;transition:transform .2s,box-shadow .2s}
+.note-btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px #4D7CFF66,inset 0 1px 0 #fff8}
+.note-btn:active{transform:scale(.97)}
+.note-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.note-ico{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#0b1d38;color:#9FD4FF;flex-shrink:0}
+.note-btn b{display:block;font-size:16px}
+.note-btn small{display:block;font-size:11px;opacity:.75;margin-top:2px}
 
-.login.show { opacity: 1; visibility: visible; }
-
-.login-card {
-    width: 100%;
-    max-width: 360px;
-    text-align: center;
-    background: linear-gradient(145deg, #10243D, #091629);
-    border: 1px solid #234263;
-    border-radius: 26px;
-    padding: 32px 22px 26px;
-    box-shadow: 0 25px 80px #000B, 0 0 60px #2474D01F;
-    transform: translateY(20px) scale(.95);
-    transition: transform .5s cubic-bezier(.2, .9, .3, 1.2);
-}
-
-.login.show .login-card { transform: none; }
-
-.login.show .login-card.shake { animation: shake .45s; }
-
-@keyframes shake {
-    0%, 100% { transform: none; }
-    20% { transform: translateX(-9px); }
-    40% { transform: translateX(8px); }
-    60% { transform: translateX(-5px); }
-    80% { transform: translateX(3px); }
-}
-
-.login-title {
-    font-size: 13px;
-    letter-spacing: 3px;
-    color: #A8C6E8;
-    margin-top: 22px;
-}
-
-.login-sub {
-    font-size: 11px;
-    color: #6687AC;
-    line-height: 1.6;
-    margin: 8px 0 22px;
-}
-
-.pin-wrap { position: relative; }
-
-.pin-boxes {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 8px;
-}
-
-.pin-box {
-    aspect-ratio: 1 / 1.2;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #142A44;
-    border: 1px solid #244362;
-    border-radius: 11px;
-    font-size: 20px;
-    color: #EAF3FF;
-    transition: border-color .2s, box-shadow .2s, background .2s;
-}
-
-.pin-box.filled {
-    border-color: #3A7FC4;
-    background: #17365A;
-    animation: boxpop .28s ease;
-}
-
-.pin-box.active {
-    border-color: var(--accent);
-    box-shadow: 0 0 14px #3289E966;
-}
-
-@keyframes boxpop {
-    0%   { transform: scale(.7); }
-    60%  { transform: scale(1.14); }
-    100% { transform: scale(1); }
-}
-
-.pin-input {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    font-size: 16px;
-    border: 0;
-    outline: none;
-    background: transparent;
-    color: transparent;
-    caret-color: transparent;
-}
-
-.login-skip {
-    background: none;
-    border: none;
-    color: #5F83A8;
-    font-size: 11px;
-    margin-top: 16px;
-    cursor: pointer;
-    text-decoration: underline;
-    font-family: inherit;
-    transition: color .2s;
-}
-
-.login-skip:hover { color: #8FCBFF; }
-
-/* ===== TOMBOL LOGIN (POJOK KANAN ATAS) ===== */
-.auth-btn {
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 9px 15px 9px 11px;
-    border-radius: 22px;
-    border: 1px solid #2E6AA5;
-    background: linear-gradient(135deg, #143A66, #0F2B4D);
-    color: #CFE6FF;
-    font-family: inherit;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 1.6px;
-    cursor: pointer;
-    box-shadow: 0 0 0 0 #2F86E600;
-    transition: transform .2s, box-shadow .25s, border-color .25s, color .25s;
-}
-
-.auth-btn:hover {
-    transform: translateY(-1px);
-    border-color: #5CAFFF;
-    box-shadow: 0 0 20px #2F86E655;
-}
-
-.auth-btn:active { transform: scale(.94); }
-
-.auth-btn:not(.on)::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 40%;
-    left: -60%;
-    background: linear-gradient(100deg, transparent, #FFFFFF33, transparent);
-    animation: shine 4.2s ease-in-out infinite;
-}
-
-@keyframes shine { 0%, 60% { left: -60%; } 100% { left: 130%; } }
-
-.auth-btn.on {
-    border-color: #2F9E86;
-    background: linear-gradient(135deg, #12433F, #0E2F36);
-    color: #C4F7E6;
-}
-
-.auth-btn.on svg { color: #4DE3B5; filter: drop-shadow(0 0 6px #4DE3B5); }
+/* ===== TAMPILAN BARU ===== */
+.player{border-color:transparent;background:linear-gradient(165deg,#132B4EF2,#071326F7) padding-box,linear-gradient(160deg,#7CCBFF,#1c3b66 30%,#152c4c 70%,#8A7CFF) border-box}
+body.is-playing .player{border-color:transparent}
+.logo{font-size:27px;background:linear-gradient(90deg,#fff,#8FD0FF 60%,#A99BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo span{color:#4DA3FF}
+.cover{max-height:300px;background:radial-gradient(circle at 50% 45%,#2568b0 0%,transparent 55%),radial-gradient(circle at 90% 100%,#4a3aa8 0%,transparent 50%),#081a30}
+.disc{width:min(64%,200px)}
+.arm{position:absolute;top:34px;right:42px;width:6px;height:120px;border-radius:6px;background:linear-gradient(90deg,#7d97b5,#eef6ff,#7d97b5);transform-origin:50% 0;transform:rotate(6deg);transition:transform .9s cubic-bezier(.3,.8,.3,1);z-index:2;box-shadow:0 8px 14px #0008}
+.arm::before{content:"";position:absolute;top:-13px;left:-10px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#eef6ff 20%,#35597f 24%,#b9d2ec);box-shadow:0 4px 10px #0008}
+.arm::after{content:"";position:absolute;bottom:-12px;left:-4px;width:14px;height:24px;border-radius:4px;background:linear-gradient(#56B1FF,#2474D0);box-shadow:0 0 12px #4DA3FF}
+body.is-playing .arm{transform:rotate(34deg)}
+@media (max-width:420px){body.is-playing .arm{transform:rotate(27deg)}.arm{right:30px}}
+.song-info h2{font-size:23px}
+.viz{height:44px}
+.viz i{background:linear-gradient(to top,#2474D0,#8FD0FF 60%,#C3B5FF)}
 
 /* status pindah ke pojok cover */
 .cover .status {
@@ -998,148 +849,6 @@ body.is-playing .mini-eq i { animation: eq .9s ease-in-out infinite; }
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
 }
-
-/* ===== LAYAR PIN (VERSI BARU) ===== */
-.login { background: radial-gradient(circle at 50% 30%, #0E2A4DF2, #050D19F7 70%); }
-
-.login-card {
-    position: relative;
-    overflow: hidden;
-}
-
-.login-card::before {
-    content: "";
-    position: absolute;
-    top: -90px;
-    left: 50%;
-    width: 260px;
-    height: 260px;
-    margin-left: -130px;
-    border-radius: 50%;
-    background: radial-gradient(circle, #3B96F533, transparent 70%);
-    pointer-events: none;
-}
-
-.login-x {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    z-index: 2;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    border: 1px solid #244362;
-    background: #0F2540;
-    color: #8FB3D9;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.login-x:hover { color: #fff; border-color: #4DA3FF; transform: rotate(90deg); }
-
-.lock {
-    position: relative;
-    width: 68px;
-    height: 68px;
-    margin: 4px auto 0;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 30%, #1F5FA5, #0F2E52);
-    border: 1px solid #2E6AA5;
-    color: #CFE6FF;
-    box-shadow: 0 0 30px #2F86E655, inset 0 1px 0 #FFFFFF33;
-    transform: scale(.6) rotate(-25deg);
-    opacity: 0;
-    transition: transform .7s cubic-bezier(.2, .9, .3, 1.3), opacity .5s, background .4s, border-color .4s, box-shadow .4s;
-}
-
-.login.show .lock { transform: none; opacity: 1; transition-delay: .1s; }
-
-.lock svg { position: absolute; transition: opacity .35s, transform .45s cubic-bezier(.2, .9, .3, 1.3); }
-.lock .i-check { opacity: 0; transform: scale(.4); stroke-dasharray: 26; stroke-dashoffset: 26; }
-
-.lock-ring {
-    position: absolute;
-    inset: -2px;
-    border-radius: 50%;
-    border: 1px solid #4DA3FF66;
-    opacity: 0;
-}
-
-.login.show .lock-ring { animation: ripple 2.8s ease-out infinite; }
-.login.show .lock-ring.r2 { animation-delay: 1.4s; }
-
-/* dua tampilan */
-.view { display: none; }
-.login[data-view="pin"] #viewPin,
-.login[data-view="account"] #viewAcc { display: block; }
-
-.login.show .view > * { animation: rise .6s cubic-bezier(.2, .75, .2, 1) both; }
-.login.show .view > *:nth-child(1) { animation-delay: .18s; }
-.login.show .view > *:nth-child(2) { animation-delay: .25s; }
-.login.show .view > *:nth-child(3) { animation-delay: .32s; }
-.login.show .view > *:nth-child(4) { animation-delay: .39s; }
-.login.show .view > *:nth-child(5) { animation-delay: .46s; }
-
-/* sukses masuk */
-.login.success .lock {
-    background: radial-gradient(circle at 35% 30%, #1FA384, #0E4A44);
-    border-color: #4DE3B5;
-    box-shadow: 0 0 40px #4DE3B588, inset 0 1px 0 #FFFFFF44;
-    color: #fff;
-}
-
-.login.success .i-lock { opacity: 0; transform: scale(.4) rotate(-20deg); }
-.login.success .i-check { opacity: 1; transform: none; animation: draw .5s .15s ease forwards; }
-
-@keyframes draw { to { stroke-dashoffset: 0; } }
-
-.login.success .pin-box {
-    border-color: #4DE3B5;
-    background: #12433F;
-    box-shadow: 0 0 14px #4DE3B555;
-    animation: boxpop .4s ease both;
-}
-
-.login.success .pin-box:nth-child(2) { animation-delay: .05s; }
-.login.success .pin-box:nth-child(3) { animation-delay: .1s; }
-.login.success .pin-box:nth-child(4) { animation-delay: .15s; }
-.login.success .pin-box:nth-child(5) { animation-delay: .2s; }
-.login.success .pin-box:nth-child(6) { animation-delay: .25s; }
-
-.acc-pin {
-    display: inline-block;
-    padding: 10px 20px;
-    margin-bottom: 18px;
-    border-radius: 12px;
-    border: 1px solid #24517C;
-    background: #0E2A47;
-    color: #8FB3D9;
-    font-size: 12px;
-    letter-spacing: 2px;
-}
-
-.acc-pin b { color: #EAF3FF; letter-spacing: 4px; }
-
-.logout-btn {
-    width: 100%;
-    padding: 13px;
-    border-radius: 13px;
-    border: 1px solid #7A3A4A;
-    background: #2A1520;
-    color: #FF9DAB;
-    font-family: inherit;
-    font-size: 12px;
-    letter-spacing: 2px;
-    cursor: pointer;
-    transition: .2s;
-}
-
-.logout-btn:hover { background: #3A1B2A; border-color: #FF7B8A; }
-.logout-btn:active { transform: scale(.97); }
 
 @media (max-width: 360px) {
     .player { padding: 17px; }
@@ -1156,6 +865,26 @@ body.is-playing .mini-eq i { animation: eq .9s ease-in-out infinite; }
         transition-duration: .01ms !important;
     }
 }
+
+/* ===== HP: kolom tidak terlihat ===== */
+.col{display:contents}
+
+/* ===== PC ===== */
+@media (min-width:900px){
+    body{align-items:center;padding:28px}
+    .player{max-width:880px;display:grid;grid-template-columns:392px minmax(0,1fr);grid-template-areas:"head head" "main lib" "tools lib" "foot foot";column-gap:28px;align-content:start;padding:28px 32px}
+    .header{grid-area:head;border-bottom:1px solid #234263;padding-bottom:16px}
+    .col{display:block;min-width:0}
+    .col-main{grid-area:main}
+    .col-tools{grid-area:tools}
+    .col-lib{grid-area:lib;display:flex;flex-direction:column;background:#06111fb3;border:1px solid #1C3B5D;border-radius:20px;padding:18px;contain:size;min-height:0}
+    .col-lib > *{flex-shrink:0}
+    .col-lib #playlist{flex:1;min-height:0;overflow-y:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:#2474D0 transparent}
+    .footer{grid-area:foot}
+}
+@media (min-width:1240px){
+    .player{max-width:1220px;grid-template-columns:392px 340px minmax(0,1fr);grid-template-areas:"head head head" "main tools lib" "foot foot foot"}
+}
 </style>
 </head>
 
@@ -1169,45 +898,6 @@ body.is-playing .mini-eq i { animation: eq .9s ease-in-out infinite; }
     <canvas id="particles"></canvas>
 </div>
 
-<!-- LOGIN PIN -->
-<div class="login" id="login" data-view="pin">
-    <div class="login-card">
-        <button class="login-x" id="loginX" type="button" aria-label="Tutup">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-
-        <div class="lock">
-            <span class="lock-ring"></span>
-            <span class="lock-ring r2"></span>
-            <svg class="i-lock" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-            <svg class="i-check" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-        </div>
-
-        <!-- tampilan PIN -->
-        <div class="view" id="viewPin">
-            <div class="login-title">MASUK DENGAN PIN</div>
-            <div class="login-sub">Masukkan 6 angka. PIN baru otomatis dibuat saat pertama kali dipakai.</div>
-            <div class="pin-wrap">
-                <div class="pin-boxes" id="pinBoxes"></div>
-                <input id="pinInput" class="pin-input" type="text" inputmode="numeric"
-                       pattern="[0-9]*" maxlength="6" autocomplete="off"
-                       autocapitalize="off" spellcheck="false" aria-label="PIN 6 angka">
-            </div>
-            <div class="jump-hint" id="loginHint"></div>
-            <button class="login-skip" id="loginClose" type="button">Tutup</button>
-        </div>
-
-        <!-- tampilan akun (sudah masuk) -->
-        <div class="view" id="viewAcc">
-            <div class="login-title">TERSAMBUNG</div>
-            <div class="login-sub">Riwayat putarmu tersimpan otomatis ke cloud dan bisa dilanjutkan di perangkat lain dengan PIN yang sama.</div>
-            <div class="acc-pin">PIN &nbsp;<b>••••••</b></div>
-            <button class="logout-btn" id="logoutBtn" type="button">KELUAR</button>
-            <button class="login-skip" id="accClose" type="button">Tutup</button>
-        </div>
-    </div>
-</div>
-
 <div class="player">
 
     <div class="header" style="--i:0">
@@ -1215,18 +905,16 @@ body.is-playing .mini-eq i { animation: eq .9s ease-in-out infinite; }
             <div class="logo">NOVA<span>.</span></div>
             <div class="subtitle">MIDNIGHT AUDIO EXPERIENCE</div>
         </div>
-        <button class="auth-btn" id="authBtn" type="button" aria-label="Masuk / akun sinkron">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c.9-3.7 3.9-5.6 7.5-5.6s6.6 1.9 7.5 5.6"/></svg>
-            <span id="authLabel">MASUK</span>
-        </button>
     </div>
 
+    <div class="col col-main">
     <div class="cover" style="--i:1">
         <div class="status" id="status">READY</div>
         <div class="glow"></div>
         <span class="ring"></span>
         <span class="ring r2"></span>
         <span class="ring r3"></span>
+        <span class="arm" aria-hidden="true"></span>
         <div class="disc"><div class="disc-label"><span>◈</span></div></div>
         <div class="cover-caption">
             <b>MIDNIGHT</b>
@@ -1263,6 +951,14 @@ body.is-playing .mini-eq i { animation: eq .9s ease-in-out infinite; }
         </button>
     </div>
 
+    </div>
+    <div class="col col-tools">
+    <!-- TOMBOL NOTE -->
+    <a class="note-btn" href="https://afkararsyad.github.io/note" target="_blank" rel="noopener" style="--i:6">
+        <span class="note-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v5h5M8.5 12h7M8.5 16h5"/></svg></span>
+        <span><b>Buka Note</b><small>Tulis catatan, musik tetap jalan</small></span>
+    </a>
+
     <!-- LOMPAT KE MENIT TERTENTU -->
     <div class="section" style="--i:6">
         <div class="section-title">LOMPAT KE MENIT</div>
@@ -1276,15 +972,6 @@ body.is-playing .mini-eq i { animation: eq .9s ease-in-out infinite; }
         <div class="jump-hint" id="jumpHint">Format: menit.detik (2.00) atau jam:menit:detik (1:02:30)</div>
     </div>
 
-    <!-- AKUN SINKRON -->
-    <div class="section" style="--i:7">
-        <div class="section-title">SINKRON ANTAR PERANGKAT</div>
-        <div class="jump-row">
-            <div class="sync-status" id="syncStatus">Belum masuk</div>
-            <button type="button" class="jump-go" id="syncBtn">MASUK</button>
-        </div>
-    </div>
-
     <div class="section" style="--i:8">
         <div class="section-title">PLAYBACK SPEED</div>
         <div class="speed-grid" id="speedGrid"></div>
@@ -1296,6 +983,8 @@ body.is-playing .mini-eq i { animation: eq .9s ease-in-out infinite; }
         <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8">
     </div>
 
+    </div>
+    <div class="col col-lib">
     <button class="scan-btn" id="rescanBtn" type="button" style="--i:10"><span class="ico">↻</span>SCAN ULANG MUSIK DI REPO</button>
     <div class="scan-info" id="scanInfo" style="--i:11">Menyiapkan scan...</div>
 
@@ -1316,6 +1005,8 @@ body.is-playing .mini-eq i { animation: eq .9s ease-in-out infinite; }
 
     <div id="playlist"></div>
 
+    </div>
+
     <div class="footer" style="--i:15">NOVA PLAYER • MIDNIGHT EDITION</div>
 
 </div>
@@ -1331,13 +1022,6 @@ const CONFIG = {
     manifest: "lagu.json",
     localFolders: ["", "music", "musik", "lagu", "audio", "songs"],
     fallbackFile: "./lagu.mp3"
-};
-
-/* ====== SUPABASE ======
-   Anon/publishable key: Supabase > Project Settings > API Keys */
-const SB = {
-    url: "https://fbfvnllnvziutevbjood.supabase.co",
-    key: "sb_publishable_9JsEC8eC7Jm3JoVu-raYug_Ew4s76Tw"
 };
 
 const AUDIO_EXT = [
@@ -1361,14 +1045,14 @@ let currentSpeed = 1;
 let pendingSeek = null;    // detik yang menunggu metadata selesai dimuat
 let scanning = false;
 
-// sinkron cloud
-let resumeSeek = null;     // posisi dari cloud, diterapkan tanpa autoplay
-let trackReady = false;    // true setelah metadata lagu aktif termuat
-let progressMap = {};      // { namaLagu: {position_sec, duration_sec} }
-let syncCode = "";         // terisi hanya setelah login berhasil
-let storedCode = "";
-try { storedCode = localStorage.getItem("nova_sync_code") || ""; } catch (e) {}
-let hasPlayed = false;     // true jika lagu aktif sudah benar-benar diputar
+// lanjutkan posisi (tersimpan di browser ini)
+let resumeSeek = null;
+let trackReady = false;
+let progressMap = {};
+try { progressMap = JSON.parse(localStorage.getItem("nova_progress")) || {}; } catch (e) {}
+let lastTrack = "";
+try { lastTrack = localStorage.getItem("nova_last") || ""; } catch (e) {}
+let hasPlayed = false;
 let scanPromise = null;
 let lastSaved = 0;
 
@@ -1968,219 +1652,23 @@ folderInput.addEventListener("change", e => {
 
 document.getElementById("rescanBtn").addEventListener("click", scanRepoMusic);
 
-/* ================= SINKRON SUPABASE (LOGIN PIN) ================= */
-function rpc(fn, body, keepalive) {
-    return fetch(SB.url + "/rest/v1/rpc/" + fn, {
-        method: "POST",
-        keepalive: !!keepalive,
-        headers: {
-            "apikey": SB.key,
-            "Authorization": "Bearer " + SB.key,
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify(body)
-    });
-}
-
+/* ================= SIMPAN POSISI ================= */
 function saveProgress(force) {
-    if (!syncCode || currentIndex < 0 || !songs[currentIndex]) return;
+    if (currentIndex < 0 || !songs[currentIndex]) return;
     if (!trackReady || !hasPlayed || resumeSeek !== null || pendingSeek !== null) return;
     if (!Number.isFinite(audio.duration) || audio.duration <= 0) return;
 
     const now = Date.now();
-    if (!force && now - lastSaved < 5000) return;   // maks. 1x per 5 detik
+    if (!force && now - lastSaved < 5000) return;
     lastSaved = now;
 
-    const s = songs[currentIndex];
-    progressMap[s.name] = { position_sec: audio.currentTime, duration_sec: audio.duration };
-
-    rpc("save_progress", {
-        p_code: syncCode, p_track: s.name,
-        p_pos: audio.currentTime, p_dur: audio.duration
-    }, true).catch(() => {});
-}
-
-/* ---- UI login ---- */
-const loginEl = document.getElementById("login");
-const pinInput = document.getElementById("pinInput");
-const pinBoxes = document.getElementById("pinBoxes");
-const loginHint = document.getElementById("loginHint");
-const syncStatus = document.getElementById("syncStatus");
-const syncBtn = document.getElementById("syncBtn");
-let loggingIn = false;
-
-function buildPinBoxes() {
-    pinBoxes.innerHTML = "";
-    for (let i = 0; i < 6; i++) {
-        const d = document.createElement("div");
-        d.className = "pin-box";
-        pinBoxes.appendChild(d);
-    }
-}
-
-function renderPin() {
-    const len = pinInput.value.length;
-    Array.from(pinBoxes.children).forEach((box, i) => {
-        box.textContent = i < len ? "●" : "";
-        box.classList.toggle("filled", i < len);
-        box.classList.toggle("active", i === Math.min(len, 5) && loginEl.classList.contains("show"));
-    });
-}
-
-function setLoginHint(text, type) {
-    loginHint.textContent = text;
-    loginHint.className = "jump-hint" + (type ? " " + type : "");
-}
-
-const authBtn = document.getElementById("authBtn");
-const authLabel = document.getElementById("authLabel");
-
-function showLogin(message, type) {
-    loginEl.dataset.view = "pin";
-    loginEl.classList.remove("success");
-    pinInput.value = "";
-    pinInput.disabled = false;
-    setLoginHint(message || "", type);
-    if (type === "err") retrigger(document.querySelector(".login-card"), "shake");
-
-    loginEl.classList.add("show");
-    void loginEl.offsetWidth;          // pastikan sudah terlihat agar bisa fokus (keyboard angka terbuka)
-    renderPin();
-    pinInput.focus();
-    setTimeout(() => { if (loginEl.classList.contains("show") && loginEl.dataset.view === "pin") pinInput.focus(); }, 350);
-}
-
-function showAccount() {
-    loginEl.dataset.view = "account";
-    loginEl.classList.remove("success");
-    loginEl.classList.add("show");
-}
-
-function hideLogin() {
-    loginEl.classList.remove("show");
-    pinInput.blur();
-}
-
-function openAuth() {
-    if (syncCode) showAccount();
-    else showLogin();
-}
-
-function updateSyncUI(message) {
-    if (syncCode) {
-        syncStatus.textContent = message || "● Tersambung • PIN ••••••";
-        syncStatus.classList.add("on");
-        syncBtn.textContent = "AKUN";
-        authBtn.classList.add("on");
-        authLabel.textContent = "TERSAMBUNG";
-    } else {
-        syncStatus.textContent = message || "Belum masuk";
-        syncStatus.classList.remove("on");
-        syncBtn.textContent = "MASUK";
-        authBtn.classList.remove("on");
-        authLabel.textContent = "MASUK";
-    }
-}
-
-/* ---- lanjutkan riwayat terakhir ---- */
-function resumeLast(rows, tryPlay) {
-    if (!rows.length) {
-        updateSyncUI("● Tersambung • belum ada riwayat");
-        return;
-    }
-    if (!audio.paused) {           // sedang memutar sesuatu, jangan diganggu
-        updateSyncUI();
-        return;
-    }
-
-    const last = rows[0];          // baris terbaru (sudah diurutkan dari server)
-    const idx = songs.findIndex(s => s.name === last.track_key);
-
-    if (idx === -1) {
-        updateSyncUI("● Tersambung • lagu terakhir tidak ada di playlist");
-        return;
-    }
-
-    loadSong(idx, false);          // judul, playlist & posisi terakhir langsung tampil
-
-    if (tryPlay) {
-        audio.play().then(() => {
-            updateSyncUI("● Dilanjutkan: " + last.track_key + " (" + formatTime(last.position_sec) + ")");
-        }).catch(() => {
-            updateSyncUI("● Siap dilanjutkan • tekan ▶ (" + formatTime(last.position_sec) + ")");
-        });
-    } else {
-        updateSyncUI("● Siap dilanjutkan • tekan ▶ (" + formatTime(last.position_sec) + ")");
-    }
-}
-
-/* ---- login ---- */
-async function doLogin(code, auto) {
-    if (loggingIn) return;
-    loggingIn = true;
-    pinInput.disabled = true;
-    if (auto) updateSyncUI("Menyambungkan...");
-    else setLoginHint("Memeriksa...", "ok");
-
+    const name = songs[currentIndex].name;
+    progressMap[name] = { position_sec: audio.currentTime, duration_sec: audio.duration };
     try {
-        if (scanPromise) await scanPromise;   // tunggu playlist selesai dimuat
-
-        const res = await rpc("get_progress", { p_code: code });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const rows = await res.json();
-
-        syncCode = code;
-        try { localStorage.setItem("nova_sync_code", code); } catch (e) {}
-
-        progressMap = {};
-        rows.forEach(r => { progressMap[r.track_key] = r; });
-
-        updateSyncUI();
-        resumeLast(rows, true);
-
-        if (!auto) {
-            setLoginHint("Berhasil masuk", "ok");
-            loginEl.classList.add("success");
-            await new Promise(r => setTimeout(r, 900));
-        }
-        hideLogin();
-        setTimeout(() => loginEl.classList.remove("success"), 500);
-    } catch (e) {
-        if (auto) updateSyncUI("Gagal masuk otomatis • " + e.message);
-        else showLogin("Gagal masuk: " + e.message, "err");
-    } finally {
-        loggingIn = false;
-        pinInput.disabled = false;
-    }
+        localStorage.setItem("nova_progress", JSON.stringify(progressMap));
+        localStorage.setItem("nova_last", name);
+    } catch (e) {}
 }
-
-function logout() {
-    saveProgress(true);
-    syncCode = "";
-    progressMap = {};
-    try { localStorage.removeItem("nova_sync_code"); } catch (e) {}
-    updateSyncUI();
-    hideLogin();
-}
-
-pinInput.addEventListener("input", () => {
-    pinInput.value = pinInput.value.replace(/\D/g, "").slice(0, 6);
-    setLoginHint("");
-    renderPin();
-    if (pinInput.value.length === 6) doLogin(pinInput.value, false);
-});
-
-document.getElementById("loginClose").addEventListener("click", hideLogin);
-document.getElementById("accClose").addEventListener("click", hideLogin);
-document.getElementById("loginX").addEventListener("click", hideLogin);
-document.getElementById("logoutBtn").addEventListener("click", logout);
-loginEl.addEventListener("click", e => { if (e.target === loginEl) hideLogin(); });
-document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && loginEl.classList.contains("show")) hideLogin();
-});
-
-syncBtn.addEventListener("click", openAuth);
-authBtn.addEventListener("click", openAuth);
 
 audio.addEventListener("pause", () => saveProgress(true));
 document.addEventListener("visibilitychange", () => {
@@ -2284,15 +1772,11 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").match
 /* ================= INISIALISASI ================= */
 createSpeedButtons();
 renderPlaylist();
-buildPinBoxes();
-updateSyncUI();
-scanPromise = scanRepoMusic();
-
-if (/^\d{6}$/.test(storedCode)) {
-    doLogin(storedCode, true);     // sudah pernah masuk: otomatis masuk & lanjutkan
-} else {
-    try { localStorage.removeItem("nova_sync_code"); } catch (e) {}
-}
+scanPromise = scanRepoMusic().then(() => {
+    const i = songs.findIndex(song => song.name === lastTrack);
+    if (i !== -1 && audio.paused) loadSong(i, false);
+});
+try { localStorage.removeItem("nova_sync_code"); } catch (e) {}
 </script>
 
 </body>
