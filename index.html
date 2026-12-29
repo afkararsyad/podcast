@@ -1949,6 +1949,39 @@ document.addEventListener("DOMContentLoaded", () => {
     syncVideoToAudio();
 });
 </script>
+<!-- ===== COVER MENGIKUTI RESOLUSI VIDEO ===== -->
+<style>
+.cover,
+.col-main .cover {
+    width: 100%;
+    aspect-ratio: var(--rasio, 16 / 9);
+    flex: 0 0 auto;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding-bottom: 0;
+}
+#snorlaxBg {
+    object-fit: contain;
+}
+</style>
 
+<script>
+(function () {
+    const video = document.getElementById("snorlaxBg");
+    if (!video) return;
+
+    function aturRasio() {
+        if (!video.videoWidth || !video.videoHeight) return;
+        video.parentElement.style.setProperty(
+            "--rasio", video.videoWidth + " / " + video.videoHeight
+        );
+        console.log("Resolusi video:", video.videoWidth + " x " + video.videoHeight);
+    }
+
+    video.addEventListener("loadedmetadata", aturRasio);
+    aturRasio();
+})();
+</script>
 </body>
 </html>
