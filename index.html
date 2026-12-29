@@ -970,6 +970,56 @@ body.is-playing .arm{transform:rotate(34deg)}
     .player{max-width:1220px;grid-template-columns:minmax(0,1fr) 340px minmax(0,1fr);grid-template-areas:"head head head" "main tools lib" "foot foot foot"}
     .col-main .cover{width:100%;aspect-ratio:16/10;min-height:360px;max-height:620px}
 }
+
+/* ===== VIDEO BESAR ===== */
+.cover,
+.col-main .cover {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+}
+@media (max-width: 599px) {
+    body { padding: 10px 6px; }
+    .player { padding: 14px; }
+}
+@media (min-width: 900px) {
+    .player { max-width: 1100px; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
+}
+@media (min-width: 1240px) {
+    .player { max-width: 1360px; grid-template-columns: minmax(0, 1.6fr) 300px minmax(0, 1fr); }
+}
+
+/* ===== LAYAR PENUH (PC) ===== */
+@media (min-width: 900px) {
+    body { padding: 0; align-items: stretch; }
+    .player {
+        width: 100%;
+        max-width: none;
+        height: auto;
+        min-height: 100vh;
+        min-height: 100dvh;
+        border-radius: 0;
+        grid-template-columns: minmax(0, 1fr) clamp(300px, 26vw, 420px);
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        grid-template-areas: "head head" "main lib" "foot foot";
+    }
+    .col-main { display: flex; flex-direction: column; }
+    .col-main > * { flex-shrink: 0; }
+    .col-main .cover {
+        flex: 1 1 0;
+        aspect-ratio: auto;
+        min-height: 260px;
+        max-height: none;
+    }
+    .footer { margin-top: 8px; }
+    .player { padding: 14px 24px; }
+    .header { margin-bottom: 14px; padding-bottom: 10px; }
+    .viz { height: 30px; margin-bottom: 8px; }
+    .progress { margin-bottom: 10px; }
+    .col-main .cover { margin-bottom: 14px; }
+}
 </style>
 </head>
 
